@@ -1,0 +1,21 @@
+{
+  "name": "creator-motion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editable motion graphics inspired by video creators. 创作者动效研究与可编辑模板",
+  "license": "MIT",
+  "author": "RefVideo contributors",
+  "homepage": "https://refvideo.com/",
+  "repository": "github:refvideo/creator-motion",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "list": "node scripts/render.mjs --list",
+    "render": "node scripts/render.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "showcase": "node scripts/showcase.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80"
+  }
+}
