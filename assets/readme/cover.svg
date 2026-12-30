@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 284" width="1120" height="284" role="img" aria-labelledby="title desc">
+  <title id="title">Creator Motion · 创作者动效库</title>
+  <desc id="desc">RefVideo 出品。两组带有时间标记的曲线和柱形图交错上升。</desc>
+  <defs>
+    <clipPath id="edge"><rect width="1120" height="284" rx="22"/></clipPath>
+    <linearGradient id="bg" x2="1" y2=".15">
+      <stop stop-color="#101316"/><stop offset=".52" stop-color="#12191d"/><stop offset="1" stop-color="#152625"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#a1ec66" stop-opacity=".19"/><stop offset="1" stop-color="#89da73" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#c8ff81" stop-opacity=".32"/><stop offset="1" stop-color="#8bd675" stop-opacity=".015"/>
+    </linearGradient>
+    <linearGradient id="bar" x2="0" y2="1">
+      <stop stop-color="#98b1ff" stop-opacity=".58"/><stop offset="1" stop-color="#8798ff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".25" stop-color="white"/></linearGradient>
+    <mask id="right"><rect x="450" y="0" width="670" height="284" fill="url(#fade)"/></mask>
+    <pattern id="graph" width="60" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0H60" fill="none" stroke="#d9f9ea" stroke-opacity=".17"/>
+      <circle cx="0" cy="0" r="2" fill="#bbcfc8" opacity=".6"/>
+    </pattern>
+    <path id="curve" d="M450 245C522 245 542 202 595 206S661 230 707 187S771 83 838 129S924 144 969 88S1043 15 1140 77"/>
+    <path id="behind" d="M460 211 C520 220 550 185 595 173 S674 95 735 124 S821 233 891 197 S978 91 1030 121 S1090 213 1150 166"/>
+    <style>
+      .word { font-family: 'Helvetica Neue',Arial,'Liberation Sans',sans-serif; font-weight: 700 }
+      .pulse { animation: ring 3s ease-out infinite; transform-origin: 969px 88px }
+      .trace { stroke-dasharray: 1000; animation: trace 7s cubic-bezier(.52,0,.2,1) infinite }
+      .bars { transform-origin: 0 284px; animation: rise 7s ease-in-out infinite }
+      @keyframes ring { 0%{transform:scale(.35);opacity:1} 75%,100%{transform:scale(1.4);opacity:0} }
+      @keyframes trace { 0%,100%{stroke-dashoffset:1000;opacity:0} 3%{opacity:1} 48%,82%{stroke-dashoffset:0;opacity:1} 95%{stroke-dashoffset:0;opacity:0} }
+      @keyframes rise { 0%,100%{transform:scaleY(.74)} 42%,79%{transform:scaleY(1)} }
+      @media (prefers-reduced-motion: reduce) { .pulse,.trace,.bars {animation:none} }
+    </style>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1120" height="284" fill="url(#bg)"/>
+    <ellipse cx="1000" cy="84" rx="318" ry="217" fill="url(#haze)"/>
+    <g mask="url(#right)">
+      <rect x="450" width="670" height="284" fill="url(#graph)"/>
+      <g fill="url(#bar)" class="bars">
+        <rect x="500" y="242" width="25" height="52" rx="3"/>
+        <rect x="540" y="215" width="25" height="79" rx="3"/>
+        <rect x="580" y="226" width="25" height="68" rx="3"/>
+        <rect x="620" y="186" width="25" height="108" rx="3"/>
+        <rect x="660" y="167" width="25" height="127" rx="3"/>
+        <rect x="700" y="214" width="25" height="80" rx="3"/>
+        <rect x="740" y="196" width="25" height="98" rx="3"/>
+        <rect x="780" y="149" width="25" height="145" rx="3"/>
+        <rect x="820" y="180" width="25" height="114" rx="3"/>
+        <rect x="860" y="218" width="25" height="76" rx="3"/>
+        <rect x="900" y="200" width="25" height="94" rx="3"/>
+        <rect x="940" y="162" width="25" height="132" rx="3"/>
+        <rect x="980" y="144" width="25" height="150" rx="3"/>
+        <rect x="1020" y="180" width="25" height="114" rx="3"/>
+        <rect x="1060" y="121" width="25" height="173" rx="3"/>
+        <rect x="1100" y="130" width="25" height="164" rx="3"/>
+      </g>
+      <use xlink:href="#behind" stroke="#b4adff" stroke-width="2.5" fill="none"/>
+      <g fill="#171c2a" stroke="#c2bfff" stroke-width="2.5">
+        <circle cx="595" cy="173" r="5"/><circle cx="735" cy="124" r="5"/><circle cx="891" cy="197" r="5"/><circle cx="1030" cy="121" r="5"/>
+      </g>
+      <path fill="url(#area)" d="M450 245C522 245 542 202 595 206S661 230 707 187S771 83 838 129S924 144 969 88S1043 15 1140 77V284H450Z"/>
+      <path d="M969 0V284M519 88H1120" stroke-dasharray="4,7" stroke="#c5ff94" stroke-opacity=".5"/>
+      <g fill="none">
+        <use xlink:href="#curve" stroke="#b5e88a" stroke-width="3"/>
+        <use xlink:href="#curve" stroke="#d3ff88" stroke-width="5" class="trace"/>
+      </g>
+      <g fill="#141f18" stroke="#d1ff92" stroke-width="3">
+        <circle cx="595" cy="206" r="5"/><circle cx="707" cy="187" r="5"/><circle cx="838" cy="129" r="5"/>
+      </g>
+      <circle cx="969" cy="88" r="25" class="pulse" fill="none" stroke="#bcff79" stroke-width="1.5"/>
+      <circle cx="969" cy="88" r="17" fill="#bdff84" fill-opacity=".16"/>
+      <circle cx="969" cy="88" r="9" fill="#c8ff82" stroke="#223127" stroke-width="3"/>
+    </g>
+    <g transform="translate(53 45)">
+      <path fill="#bdf583" d="M0 23 8 5h6L6 23zm9 0L19 0h6L15 23zm11 0 6-14h6l-6 14z"/>
+      <text x="42" y="21" fill="#eeeeea" class="word" font-size="24" letter-spacing="-.7">RefVideo</text>
+    </g>
+    <text x="49" y="165" font-size="75" letter-spacing="-3.9" fill="#fbfaf5" class="word">Creator Motion</text>
+    <text x="54" y="228" fill="#c5d0cb" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="29" font-weight="500" letter-spacing="3">创作者动效库</text>
+  </g>
+</svg>

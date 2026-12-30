@@ -4,6 +4,14 @@ Motion.creator({
   name: '小Lin说',
   files: ['explain.js', 'markets.js', 'patterns.js'],
   featured: ['db02','sg10','mk12','fx10','fx26','fx30','mk19','mk05','db12','sg06','sg01','fx35'],
+  collections: [
+    ['share','量级与占比',['ln01','sg13','mk06','sg03']],
+    ['numbers','数字与文字',['mk03','ln04','ln02','db03']],
+    ['trends','趋势与拐点',['fx09','fx14','mk20','mk24']],
+    ['compare','多图对照',['db19','ln03','fx23','mk21']],
+    ['perspective','曲线与透视',['fx19','ln06','mk14','mk15']],
+    ['story','路径与时空',['fx08','db17','ln05','ln07']]
+  ],
   notes: 'creators/xiaolin/NOTES.md',
   sources: {
     db02: 'explain.js',

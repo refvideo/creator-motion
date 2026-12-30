@@ -1,4 +1,5 @@
 // Generate every README preview from the public template code, never from reference footage.
+import {galleryMarkdown} from './gallery.mjs';
 import {library, encode, surface} from './engine.mjs';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -43,35 +44,8 @@ if (selected('hero')) {
 }
 
 if (selected('readme')) {
-  const lines = [];
-  for (const creator of library.creators.values()) {
-    const items = entries.filter(o=>o.owner===creator.id);
-    const sourceLinks = new Map();
-    for(const s of items){
-      const filename='creators/'+s.owner+'/'+s.source;
-      const source=await readFile(filename,'utf8');
-      const n=source.split('\n').findIndex(line=>new RegExp('\\bid\\s*:\\s*["\x27]'+s.id+'["\x27]').test(line));
-      sourceLinks.set(s.id,filename+(n<0?'':'#L'+(n+1)));
-    }
-    lines.push('## '+creator.name+' · '+items.length+' 个模板','',
-      '[原作出处及分镜笔记]('+creator.notes+') · 点击任意动图查看实现。','');
-    const show = (heading, subset) => {
-      if (!subset.length) return;
-      lines.push('### '+heading,'');
-      for (let i=0; i<subset.length; i+=2) {
-        const pair=subset.slice(i,i+2);
-        const cells=pair.map(s=>'**'+s.title+'** · `'+s.id+'`');
-        const gif=pair.map(s=>'[!['+s.title+'](assets/'+s.key+'.gif)]('+sourceLinks.get(s.id)+')');
-        const desc=pair.map(s=>s.description.replaceAll('|','\\|'));
-        lines.push('| '+cells.join(' | ')+' |','| '+cells.map(()=>':---').join(' | ')+' |',
-          '| '+gif.join(' | ')+' |','| '+desc.join(' | ')+' |','');
-      }
-    };
-    show('先看这 '+creator.featured.length+' 个动作',items.filter(s=>s.index>=0));
-    show('更多图表与转场',items.filter(s=>s.index<0));
-  }
   const readme=await readFile('README.md','utf8');
   const begin='<!-- gallery:start -->', end='<!-- gallery:end -->';
   if(!readme.includes(begin)||!readme.includes(end)) throw new Error('Missing README gallery markers');
-  await writeFile('README.md',readme.split(begin)[0]+begin+'\n\n'+lines.join('\n')+'\n'+end+readme.split(end)[1]);
+  await writeFile('README.md',readme.split(begin)[0]+begin+'\n\n'+await galleryMarkdown(library)+'\n'+end+readme.split(end)[1]);
 }

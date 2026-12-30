@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44">
+  <title>下载全部模板</title>
+  <rect x=".5" y=".5" width="167" height="43" rx="10" fill="#1f262b" stroke="#465059"/>
+  <text x="49" y="28" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="500" fill="#fbfbfa">下载全部模板</text>
+  <path d="M28 13v12m-5-5 5 5 5-5M20 27v4h16v-4" fill="none" stroke="#f4f7f1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
